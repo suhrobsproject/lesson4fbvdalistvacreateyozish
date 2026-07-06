@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>O'chirishni tasdiqlash</title>
+</head>
+<body>
+    <h1>Siz haqiqatan ham "{{ product.name }}" ni o'chirmoqchimisiz?</h1>
+    
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Ha, o'chirilsin</button>
+        <a href="{% url 'product_list' %}">Yo'q, bekor qilish</a>
+    </form>
+</body>
+</html>

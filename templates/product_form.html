@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mahsulot qo'shish</title>
+</head>
+<body>
+    <h1>Yangi mahsulot qo'shish</h1>
+    
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}  <button type="submit">Saqlash</button>
+    </form>
+    
+    <br>
+    <a href="{% url 'product_list' %}">Orqaga qaytish</a>
+</body>
+</html>

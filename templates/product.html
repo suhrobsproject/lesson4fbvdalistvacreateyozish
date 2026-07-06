@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mahsulotlar</title>
+</head>
+<body>
+    <h1>Mahsulotlar ro'yxati</h1>
+    <a href="{% url 'product_create' %}">Yangi mahsulot qo'shish</a>
+    <hr>
+    
+    <table border="1">
+        <tr>
+            <th>Nomi</th>
+            <th>Narxi</th>
+            <th>Soni</th>
+            <th>Harakat</th>
+        </tr>
+        {% for product in products %}
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.price }}</td>
+            <td>{{ product.quantity }}</td>
+            <td>
+                <a href="{% url 'product_delete' product.id %}">O'chirish</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">Hozircha mahsulotlar yo'q.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
